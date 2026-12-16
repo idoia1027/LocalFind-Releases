@@ -10,7 +10,9 @@
 
 **The index contains readable information.** It can include filenames, paths, extracted text, text recognized in images, and numerical representations of content called embeddings. Treat the local index as sensitive. Favorite paths, folder settings, and times when you opened files through LocalFind are stored separately.
 
-**You can pause or clear indexing.** Closing the window leaves the app running in the menu bar. Pausing keeps existing results searchable. In **Manage Index**, you can clear just the semantic vectors or the entire LocalFind index. Clearing pauses automatic indexing and preserves original files, favorites, search locations and preferences. Spotlight may still supply results.
+**You can pause or clear indexing.** Closing the window leaves the app running in the menu bar. Pausing keeps existing results searchable. In **Manage Index**, you can clear one folder’s index, all semantic vectors or the entire active index. Clearing pauses automatic indexing and preserves original files, favorites, search locations and preferences. Spotlight may still supply results.
+
+**Upgrades keep the previous database.** The standalone edition stores its index in `~/Library/Application Support/LocalFind-Standalone/`. Beta 2 keeps the previous database for rollback. Both copies can contain readable text. Clearing the active index leaves the previous database in place. Sampling large JSON and CSV files limits the number of vectors stored. All extracted text remains in the index for keyword search.
 
 ## 简体中文
 
@@ -20,4 +22,6 @@
 
 **索引包含可读信息。** 本地索引可能保存文件名、路径、提取的正文、图片中识别出的文字，以及表示内容含义的语义向量。请像保护原文件一样保护索引。收藏路径、文件夹设置和通过拾寻打开文件的时间另行保存。
 
-**可以暂停或清理索引。** 关闭窗口后，拾寻仍在菜单栏运行。暂停后仍能搜索已收录的内容。在「索引管理」中，可以仅清除语义向量，也可以清除拾寻的全部索引。清除会暂停自动索引，保留原文件、收藏、搜索范围及偏好设置。Spotlight 仍可能返回结果。
+**可以暂停或清理索引。** 关闭窗口后，拾寻仍在菜单栏运行。暂停后仍能搜索已收录的内容。在「索引管理」中，可以清理单个目录的索引、仅清除语义向量，或清除当前版本的全部索引。清除会暂停自动索引，保留原文件、收藏、搜索范围及偏好设置。Spotlight 仍可能返回结果。
+
+**升级后会保留旧库。** 独立版把索引存放在 `~/Library/Application Support/LocalFind-Standalone/`。测试版 2 会保留原数据库供回退，两份索引中都可能含有可读正文。清理当前索引不会删除旧库。大型 JSON 和 CSV 的抽样只减少语义向量的数量，已提取的正文仍会保存在索引中，供关键词搜索。

@@ -1,18 +1,26 @@
-[![拾寻 · 找文件，不必记文件名。](assets/cover-zh.jpg)](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.1)
+[![拾寻 · 找文件，不必记文件名。](assets/cover-zh.jpg)](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.2)
 
 # 拾寻 LocalFind
 
-[English](README.md) · [下载 Apple 芯片 Mac 测试版](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.1/LocalFind-1.8.0-beta.1-arm64.zip) · [版本说明与校验文件](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.1) · [隐私说明](PRIVACY.md)
+[English](README.md) · [下载 Apple 芯片 Mac 版 · 698 MB](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.2/LocalFind-1.8.0-beta.2-arm64.zip) · [版本说明与校验文件](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.2) · [隐私说明](PRIVACY.md)
 
 **描述一张图，输入表格里的一句话，或是项目名里的几个字。** 拾寻会在你的 Mac 上查找文件名、文件夹和正文，也能按含义匹配文档和图片。应用内置 Google 的 EmbeddingGemma 2 440M 模型和基于 Ollama、MLX 的本地推理引擎，无需另装 Ollama、单独下载模型或配置服务。
 
-> **1.8.0 测试版 1** 适用于搭载 Apple 芯片、运行 macOS 14 或更高版本且支持 Metal 的 Mac。此版本使用临时签名，尚未通过 Apple 公证，macOS 可能阻止打开。
+> **1.8.0 测试版 2 · Build 32** 适用于搭载 Apple 芯片、运行 macOS 14 或更高版本且支持 Metal 的 Mac。此版本使用临时签名，尚未通过 Apple 公证，macOS 可能阻止打开。
+
+## 想找报告，还是原始数据？
+
+搜「**分析夏季客流变化的报告**」，拾寻会结合文件标题、格式和正文片段，把可能的报告排在前面。想自己画图，改搜「**夏季客流明细 CSV**」。明确写出文件格式，拾寻会优先查找相应的数据文件。
+
+**轻量索引。** 拾寻用半精度保存向量，模型输入相同时复用已有向量。一次约 54.3 万个片段的本地迁移测试中，主库从 **2.73 GB 降至 1.63 GB**，62 条测试查询的语义搜索首项均未改变。实际占用和结果取决于你的文件。
 
 ## 开始使用
 
-1. 在 **Releases** 下载 `LocalFind-1.8.0-beta.1-arm64.zip`。GitHub 自动生成的 **Source code** 压缩包只含公开介绍资料和图片。
+1. 在 **Releases** 下载 `LocalFind-1.8.0-beta.2-arm64.zip`。GitHub 自动生成的 **Source code** 压缩包只含公开介绍资料和图片。
 2. 解压后，将「拾寻独立版」拖到「应用程序」并打开。界面会根据 Mac 的语言偏好显示简体中文或英文。
 3. 点「添加文件夹」（⌘O），选择要搜索的目录。文件名会先出现在搜索结果中，拾寻会在后台继续为文档和图片建立索引。
+
+**从测试版 1 升级？** 先退出旧应用，预留约一份当前索引大小的空间。首次打开时，拾寻会自动转换并校验独立版的本地索引。旧库会保留供回退，所以两份索引暂时会占用更多空间。1.7.x 的索引与独立版分开。
 
 ## 先找到项目，再打开文件
 
@@ -32,6 +40,12 @@
 
 - **按正文搜索。** 拾寻可读取 Excel 单元格、PDF 页面，以及 Word、PowerPoint、HTML 和 Markdown 正文。按格式、修改时间或目录筛选，预览后到 Finder 定位原件。
 - **边索引，边搜索。** 更新时跳过没有变化的文件，内存紧张时暂缓处理。关闭窗口后，拾寻会留在菜单栏，你可以查看进度、暂停索引或退出应用。
-- **自己决定搜哪里。** 默认从你添加的文件夹开始搜索。用图钉让常用目录的匹配靠前。索引可以单独清理，原文件和收藏都会保留。
+- **优先搜索常用目录。** 用图钉让常用文件夹的匹配靠前，其他位置仍会搜索。
+
+## 按文件夹管理索引
+
+打开「**索引管理 → 按文件夹管理**」，查看各目录正文和向量的估算用量。可以单独清理一个文件夹的索引，原件和收藏都会保留。清理会暂停自动索引，恢复后会重新收录搜索范围内的文件。
+
+新建或更新索引时，超过 256 段的 JSON 和 CSV 默认抽取 64 段做语义搜索。关键词仍可搜索全部已提取正文。如果需要按含义查找明细，可以为该目录开启完整语义索引，下次扫描会补齐向量。
 
 过大、加密、格式不支持或仅存于云端的文件可能只能按名称查找。语义匹配结果仅供参考。模型不可用时，仍可按文件名和关键词搜索。
