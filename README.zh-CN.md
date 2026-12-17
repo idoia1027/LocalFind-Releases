@@ -2,11 +2,11 @@
 
 # 拾寻 LocalFind
 
-[English](README.md) · [下载 Apple 芯片 Mac 版 · 698 MB](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.3/LocalFind-1.8.0-beta.3-arm64.zip) · [版本说明与校验文件](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3) · [隐私说明](PRIVACY.md)
+[English](README.md) · [下载 Apple 芯片 Mac 版 · 699 MB](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.3/LocalFind-1.8.0-beta.3-arm64-notarized.zip) · [版本说明与校验文件](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3) · [隐私说明](PRIVACY.md)
 
 **描述一张图，输入表格里的一句话，或是项目名里的几个字。** 拾寻会在你的 Mac 上查找文件名、文件夹和正文，也能按含义匹配文档和图片。应用内置 Google 的 EmbeddingGemma 2 440M 模型和基于 Ollama、MLX 的本地推理引擎，无需另装 Ollama、单独下载模型或配置服务。
 
-> **1.8.0 测试版 3 · Build 33** 适用于搭载 Apple 芯片、运行 macOS 14 或更高版本且支持 Metal 的 Mac。此版本使用临时签名，尚未通过 Apple 公证，macOS 可能阻止打开。
+> **1.8.0 测试版 3 · Build 33** 适用于搭载 Apple 芯片、运行 macOS 14 或更高版本且支持 Metal 的 Mac。上方下载包已使用 Developer ID 签名并通过 Apple 公证。
 
 ## 记得文件名，还是只记得内容？
 
@@ -18,7 +18,7 @@
 
 ## 开始使用
 
-1. 在 **Releases** 下载 `LocalFind-1.8.0-beta.3-arm64.zip`。GitHub 自动生成的 **Source code** 压缩包只含公开介绍资料和图片。
+1. 在 **Releases** 下载 `LocalFind-1.8.0-beta.3-arm64-notarized.zip`。GitHub 自动生成的 **Source code** 压缩包只含公开介绍资料和图片。
 2. 解压后，将「拾寻独立版」拖到「应用程序」并打开。界面会根据 Mac 的语言偏好显示简体中文或英文。
 3. 点「添加文件夹」（⌘O），选择要搜索的目录。文件名会先出现在搜索结果中，拾寻会在后台继续为文档和图片建立索引。
 
