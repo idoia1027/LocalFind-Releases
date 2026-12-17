@@ -12,7 +12,7 @@
 
 **You can pause or clear indexing.** Closing the window leaves the app running in the menu bar. Pausing keeps existing results searchable. In **Manage Index**, you can clear one folder’s index, all semantic vectors or the entire active index. Clearing pauses automatic indexing and preserves original files, favorites, search locations and preferences. Spotlight may still supply results.
 
-**Upgrades keep the previous database.** The standalone edition stores its index in `~/Library/Application Support/LocalFind-Standalone/`. Beta 2 keeps the previous database for rollback. Both copies can contain readable text. Clearing the active index leaves the previous database in place. Sampling large JSON and CSV files limits the number of vectors stored. All extracted text remains in the index for keyword search.
+**Upgrades and storage.** The standalone edition stores its index in `~/Library/Application Support/LocalFind-Standalone/`. Beta 3 reuses the Beta 2 database and adds a local full-text index during indexing. An earlier database kept for rollback when upgrading from Beta 1 may still contain readable text. Clearing the active index leaves that older database in place. Semantic sampling limits vectors only. Extracted text remains available for keyword searches.
 
 ## 简体中文
 
@@ -24,4 +24,4 @@
 
 **可以暂停或清理索引。** 关闭窗口后，拾寻仍在菜单栏运行。暂停后仍能搜索已收录的内容。在「索引管理」中，可以清理单个目录的索引、仅清除语义向量，或清除当前版本的全部索引。清除会暂停自动索引，保留原文件、收藏、搜索范围及偏好设置。Spotlight 仍可能返回结果。
 
-**升级后会保留旧库。** 独立版把索引存放在 `~/Library/Application Support/LocalFind-Standalone/`。测试版 2 会保留原数据库供回退，两份索引中都可能含有可读正文。清理当前索引不会删除旧库。大型 JSON 和 CSV 的抽样只减少语义向量的数量，已提取的正文仍会保存在索引中，供关键词搜索。
+**升级与存储。** 独立版的索引位于 `~/Library/Application Support/LocalFind-Standalone/`。测试版 3 沿用测试版 2 的数据库，并在更新时补建本地全文索引。从测试版 1 升级时保留的旧库可能含有可读正文，清除当前索引不会删除那份旧库。语义抽样只限制向量数量，已提取的正文仍可用于关键词搜索。
