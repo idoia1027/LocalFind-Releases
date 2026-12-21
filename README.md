@@ -1,8 +1,8 @@
-[![LocalFind — Find the file. Skip the name.](assets/cover-en.jpg)](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.4)
+![LocalFind — Find the file. Skip the name.](assets/cover-en.jpg)
 
 # LocalFind for Mac
 
-[简体中文](README.zh-CN.md) · [Download for Apple silicon](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip) · [Release notes and checksums](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.4) · [Privacy](PRIVACY.md)
+[简体中文](README.zh-CN.md) · [Download the latest version](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip) · [Privacy](PRIVACY.md)
 
 **Forgot the filename? Start with what you remember.** “Orange sunset by the sea.” “The report I wrote about summer visitors.” LocalFind searches your Mac by name, text, or what a picture shows. It doesn’t send your files or searches to a remote model.
 
@@ -10,9 +10,9 @@
 
 ## Your first search
 
-1. [Download the notarized ZIP](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip), unzip it, and drag **LocalFind Standalone** into Applications.
+1. Unzip the download and drag **LocalFind Standalone** into Applications.
 2. Open it and choose **Add Folder** (⌘O). Pick a folder you want to search. There’s no model to download or server to set up.
-3. Type a clue. Filenames usually show up first; documents and images are indexed in the background. **Beta 4 labels partial results** so you can tell when indexing isn’t done. To upgrade, quit the old app before replacing it. [Beta 3](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3) is still available.
+3. Search for what you remember. If indexing is still in progress, results are marked **Partial results**.
 
 ## Search with the clue you have
 
@@ -37,4 +37,6 @@ The screenshots use a demo library. Large, locked, or cloud-only files may be se
 
 Use **Manage Index → Manage by Folder** to check storage or clear a folder’s index without deleting originals or favorites. Clearing pauses automatic indexing. Closing the window leaves LocalFind in the menu bar, where you can pause or quit.
 
-When upgrading from Beta 2, the next indexing pass builds a full-text index and may use more space. If you’re coming from Beta 1, allow free space roughly equal to your current index; the old database is kept for rollback. The 1.7.x index remains separate.
+To upgrade, quit LocalFind before replacing it in Applications. Migrating an older index may require extra disk space.
+
+[Release notes and checksums](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.4)
