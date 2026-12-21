@@ -4,15 +4,17 @@
 
 [简体中文](README.zh-CN.md) · [Download the latest version](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip) · [Privacy](PRIVACY.md)
 
-**Forgot the filename? Start with what you remember.** “Orange sunset by the sea.” “The report I wrote about summer visitors.” LocalFind searches your Mac by name, text, or what a picture shows. It doesn’t send your files or searches to a remote model.
+**Forgot the filename? Start with what you remember.** “Orange sunset by the sea.” “The report I wrote about summer visitors.” LocalFind finds files in the folders you add by name, text, or what a picture shows. It doesn’t send your files or searches to a remote model.
 
 > **1.8.0 Beta 4 · Build 34** · Apple silicon and macOS 14 or later. The download is notarized by Apple.
 
 ## Your first search
 
 1. Unzip the download and drag **LocalFind Standalone** into Applications.
-2. Open it and choose **Add Folder** (⌘O). Pick a folder you want to search. There’s no model to download or server to set up.
+2. Open it and choose **Add Folder** (⌘O). Choose one or more folders you want to search. There’s no model to download or server to set up.
 3. Search for what you remember. If indexing is still in progress, results are marked **Partial results**.
+
+**Where does LocalFind search?** By default, only in the folders you’ve added and their subfolders. For example, adding Documents doesn’t include Downloads. To search Downloads too, add it separately.
 
 ## Search with the clue you have
 
