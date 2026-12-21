@@ -4,54 +4,37 @@
 
 [简体中文](README.zh-CN.md) · [Download for Apple silicon](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip) · [Release notes and checksums](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.4) · [Privacy](PRIVACY.md)
 
-**Describe a photo, quote a line from a spreadsheet, or type part of a project name.** LocalFind searches your Mac by filename, folder, text and meaning. It bundles Google's EmbeddingGemma 2 440M with a local engine built on Ollama and MLX. No separate Ollama installation, model download or server setup.
+**Forgot the filename? Start with what you remember.** “Orange sunset by the sea.” “The report I wrote about summer visitors.” LocalFind searches your Mac by name, text, or what a picture shows. It doesn’t send your files or searches to a remote model.
 
-> **1.8.0 Beta 4 · Build 34** requires an Apple silicon Mac with macOS 14 or later and Metal. The download above is signed with Developer ID and notarized by Apple.
+> **1.8.0 Beta 4 · Build 34** · Apple silicon and macOS 14 or later. The download is notarized by Apple.
 
-**New in Beta 4:** LocalFind guides you to add a folder before your first search. It also distinguishes partial results while the index builds from a finished search with no matches. [Previous Beta 3 release](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3).
+## Your first search
 
-## Search by name or by meaning
+1. [Download the notarized ZIP](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip), unzip it, and drag **LocalFind Standalone** into Applications.
+2. Open it and choose **Add Folder** (⌘O). Pick a folder you want to search. There’s no model to download or server to set up.
+3. Type a clue. Filenames usually show up first; documents and images are indexed in the background. **Beta 4 labels partial results** so you can tell when indexing isn’t done. To upgrade, quit the old app before replacing it. [Beta 3](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3) is still available.
 
-**Know the filename?** Paste a name like `summer-visitors-2026.pdf` or an absolute path. LocalFind can show strong name matches immediately, without waiting for the model. If a filename turns up empty, you can expand the search to file contents.
+## Search with the clue you have
 
-**Remember the topic?** Try **a report on summer visitor trends**. LocalFind searches names, indexed text and Spotlight alongside Gemma. It uses titles, matching passages and file types to order results. Add `.csv` as a separate word to limit results to CSV files.
+- **Part of a name.** Type a few letters or paste an exact path. Searching for “Travel Plans” can take you straight to a folder with that name.
+- **Words from a file.** Search for a term from a spreadsheet, a line from a PDF, or words on a screenshot. Add `.csv` to narrow to CSVs, or filter by date or folder.
+- **An idea or an image.** Try “a report on summer visitor trends” or “orange sunset over the sea.” Preview a match before opening the original.
 
-Beta 3 keeps strong name matches in place as more results arrive. It also gives less space to duplicates. Descriptions can still bring up loosely related files, especially when the item you want is missing.
+![Searching for a folder named Travel Plans](assets/folders-en.png)
 
-## Get started
+![Searching for an orange sunset by describing the image](assets/semantic-en.png)
 
-1. Download `LocalFind-1.8.0-beta.4-arm64-notarized.zip` from **Releases**. GitHub’s **Source code** archives contain the public documentation and images.
-2. Unzip the archive, move **LocalFind Standalone** to Applications and open it. The interface follows your Mac’s language preference for English or Simplified Chinese.
-3. Choose **Add Folder** (⌘O) and pick a folder to search. Filenames become searchable first. LocalFind indexes documents and images in the background.
+The screenshots use a demo library. Large, locked, or cloud-only files may be searchable by filename alone.
 
-**From Beta 2** — quit the app before replacing it. Your search folders and existing index carry over. The next indexing pass builds an additional full-text index and may use more disk space.
+## How it works
 
-**Upgrading from Beta 1?** Quit the previous app and allow free space roughly equal to your existing index. On first launch, LocalFind converts and checks the standalone index. It keeps the old database for rollback, so the two indexes initially use more space together. The 1.7.x index remains separate.
+- **Filename search** checks the local index and Spotlight in parallel. High-confidence name matches appear first and keep their place as semantic results arrive.
+- **Full-text search** uses SQLite FTS5 for extracted text and Apple Vision for English and Chinese OCR in images and scanned PDFs. Matches show a snippet. Filename and keyword search still work if the model is unavailable.
+- **Semantic search** uses a bundled EmbeddingGemma 2 440M worker to produce 768-dimensional embeddings over local process pipes. It compares vectors and ranks each file by its best-matching passage, so a description can find related documents or images without the exact words.
+- **Incremental indexing** skips unchanged files, reuses duplicate vectors, and stores vectors in half precision. Updating one folder doesn’t rebuild the whole index. Large spreadsheets are sampled for semantic search by default. If a description misses, try the original wording or enable full semantic indexing for that folder.
 
-## Find the project first
+## Index controls and upgrades
 
-Try **Travel Plans**. LocalFind can return the matching folder itself, so you can jump straight into the project. Exact names outrank partial matches. When matches are otherwise tied, newer creation and modification dates help decide the order.
+Use **Manage Index → Manage by Folder** to check storage or clear a folder’s index without deleting originals or favorites. Clearing pauses automatic indexing. Closing the window leaves LocalFind in the menu bar, where you can pause or quit.
 
-![LocalFind searching the demo library for Travel Plans](assets/folders-en.png)
-
-## Search by what you remember
-
-Try **Orange sunset over the sea**. A picture can match even if its filename says nothing about the scene. If you remember words on a screenshot or scanned PDF page, LocalFind also recognizes English and Chinese text on your Mac.
-
-![Local image search in a separate demo library](assets/semantic-en.png)
-
-Both screenshots use a dedicated demo library. Your results depend on your files and indexing progress.
-
-## From a clue to the original
-
-- **Search inside files.** LocalFind reads Excel cells, PDF pages and text in Word, PowerPoint, HTML and Markdown files. Filter by format, date or folder, preview a result, then show the original in Finder.
-- **Keep working while the index updates.** LocalFind skips unchanged files and pauses new work under memory pressure. Closing the window leaves the app in the menu bar, where you can check progress, pause indexing or quit.
-- **Prioritize frequent folders.** Pin a folder to move its matches up while keeping other locations in the search.
-
-## Manage storage by folder
-
-Open **Manage Index → Manage by Folder** to see the estimated size of text and vectors for each folder. Clear one folder’s index while keeping the originals and favorites. Clearing pauses automatic indexing. When you resume, LocalFind indexes files in your search locations again.
-
-For new or changed files, semantic search uses the first chunk of JSON, CSV, TSV, log and YAML files by default. For Excel workbooks over 64 chunks, it samples 24, including the beginning and end. Sampling may miss details. Keyword search still covers all extracted text. Turn on full semantic indexing for a folder to search deeper records by meaning.
-
-Large, locked, unsupported or cloud-only files may be searchable by name alone. Semantic matches are approximate. If the model is unavailable, filename and keyword search still work.
+When upgrading from Beta 2, the next indexing pass builds a full-text index and may use more space. If you’re coming from Beta 1, allow free space roughly equal to your current index; the old database is kept for rollback. The 1.7.x index remains separate.
