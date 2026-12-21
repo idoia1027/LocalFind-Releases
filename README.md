@@ -1,12 +1,14 @@
-[![LocalFind — Find the file. Skip the name.](assets/cover-en.jpg)](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3)
+[![LocalFind — Find the file. Skip the name.](assets/cover-en.jpg)](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.4)
 
 # LocalFind for Mac
 
-[简体中文](README.zh-CN.md) · [Download for Apple silicon · 699 MB](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.3/LocalFind-1.8.0-beta.3-arm64-notarized.zip) · [Release notes and checksums](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3) · [Privacy](PRIVACY.md)
+[简体中文](README.zh-CN.md) · [Download for Apple silicon](https://github.com/idoia1027/LocalFind-Releases/releases/download/v1.8.0-beta.4/LocalFind-1.8.0-beta.4-arm64-notarized.zip) · [Release notes and checksums](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.4) · [Privacy](PRIVACY.md)
 
 **Describe a photo, quote a line from a spreadsheet, or type part of a project name.** LocalFind searches your Mac by filename, folder, text and meaning. It bundles Google's EmbeddingGemma 2 440M with a local engine built on Ollama and MLX. No separate Ollama installation, model download or server setup.
 
-> **1.8.0 Beta 3 · Build 33** requires an Apple silicon Mac with macOS 14 or later and Metal. The download above is signed with Developer ID and notarized by Apple.
+> **1.8.0 Beta 4 · Build 34** requires an Apple silicon Mac with macOS 14 or later and Metal. The download above is signed with Developer ID and notarized by Apple.
+
+**New in Beta 4:** LocalFind guides you to add a folder before your first search. It also distinguishes partial results while the index builds from a finished search with no matches. [Previous Beta 3 release](https://github.com/idoia1027/LocalFind-Releases/releases/tag/v1.8.0-beta.3).
 
 ## Search by name or by meaning
 
@@ -18,7 +20,7 @@ Beta 3 keeps strong name matches in place as more results arrive. It also gives 
 
 ## Get started
 
-1. Download `LocalFind-1.8.0-beta.3-arm64-notarized.zip` from **Releases**. GitHub’s **Source code** archives contain the public documentation and images.
+1. Download `LocalFind-1.8.0-beta.4-arm64-notarized.zip` from **Releases**. GitHub’s **Source code** archives contain the public documentation and images.
 2. Unzip the archive, move **LocalFind Standalone** to Applications and open it. The interface follows your Mac’s language preference for English or Simplified Chinese.
 3. Choose **Add Folder** (⌘O) and pick a folder to search. Filenames become searchable first. LocalFind indexes documents and images in the background.
 
